@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  web:
+    build: .
+    container_name: it_company_web
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # Connects to the 'mongo' service inside this docker network
+      - MONGO_URI=mongodb://mongo:27017/it-company
+    depends_on:
+      - mongo
+    restart: always
+
+  mongo:
+    image: mongo:jammy # Recommended stable official mongo image
+    container_name: it_company_mongo
+    ports:
+      - "27017:27017" # Maps localhost:27017 -> Container:27017
+    volumes:
+      - mongodb_data:/data/db # Prevents data wipe on container deletion
+    restart: always
+
+volumes:
+  mongodb_data: # Persists our data
